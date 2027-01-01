@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="f9442787bf20">
+<meta name="build" content="cf37f87228c0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#c98b5a">
 <title>Cờ Gánh – Đấu Trí Sân Đình</title>
@@ -911,7 +911,7 @@ const LES = [
   { ic: '⭐', t: 'Đường chéo', b: bd([11], []), star: 8, say: 'Đứng ở chấm vàng to thì đi được cả đường chéo. Hãy đi tới ngôi sao!', ok: () => b[8] === 1, good: 'Giỏi lắm! Nhớ chấm vàng nhé.' },
   { ic: '⚖️', t: 'Gánh', b: bd([17], [11, 13]), say: 'Bước vào chính giữa hai quân đỏ. Như gánh hai thúng, cả hai về phe mình!', ok: r => r.ga.length === 2, bad: 'Chưa gánh được. Hãy vào chỗ trống ở giữa hai quân đỏ.', good: 'Gánh được rồi! Hai quân đỏ thành quân mình.' },
   { ic: '💪', t: 'Gánh đôi', b: bd([17], [6, 18, 8, 16]), say: 'Đường chéo cũng gánh được. Tìm chỗ gánh một lúc cả 4 quân đỏ!', ok: r => r.ga.length === 4, bad: 'Tìm điểm nằm giữa cả hai cặp quân đỏ nhé.', good: 'Tuyệt! Một bước gánh cả hai cặp.' },
-  { ic: '🕸️', t: 'Vây', b: bd([1, 5, 11], [0]), say: 'Quân đỏ ở góc chỉ còn một lối thoát. Bịt nốt lối đó thì nó về phe mình!', ok: r => r.vay.length > 0, bad: 'Quân đỏ vẫn còn đường chạy. Bịt đúng chấm trống cạnh nó.', good: 'Vây được rồi! Hết đường đi là bị bắt.' },
+  { ic: '🕸️', t: 'Vây', b: bd([1, 5, 11], [0]), say: 'Quân đỏ ở góc chỉ còn một lối thoát. Bịt nốt lối đó thì quân đỏ về phe mình!', ok: r => r.vay.length > 0, bad: 'Quân đỏ vẫn còn đường chạy. Bịt đúng chấm trống cạnh quân đỏ.', good: 'Vây được rồi! Hết đường đi là bị bắt.' },
   { ic: '🛡️', t: 'Phòng thủ', b: bd([11, 13, 22], [7]), foe: 1, say: 'Coi chừng! Đỏ sắp bước vào giữa hai quân của mình. Đi một nước để đỏ không gánh được.', ok: () => !threat(b, 2), bad: 'Ôi, đỏ gánh mất rồi! Lấp chỗ trống, hoặc dời một quân đi.', good: 'Khéo lắm! Đỏ hết chỗ gánh rồi.' },
   { ic: '⚡', t: 'Luật mở', b: bd([17, 20], [11, 12, 13]), pre: [12, 7], say: 'Đỏ vừa rời đi, để hở vòng cam. Gánh được ở đó thì bắt buộc phải gánh!', ok: r => r.ga.length > 0, good: 'Đúng luật! Cũng có thể cố ý để hở mà nhử đối thủ.' }
 ];
@@ -1074,7 +1074,7 @@ const sfx = {
 };
 /* ---------------- menu có 4 chặng ---------------- */
 let chap = 0;
-const CSUB = ['Mỗi thế chỉ có một nước ăn được nhiều quân nhất. Tìm ra nó!', 'Ăn hết quân đỏ trong 2 hoặc 3 nước. Phải tính cả nước đỡ của đối thủ.', 'Đấu cả ván với 12 con giáp, từ dễ tới khó.', 'Đấu lại 12 con giáp với luật mở: để hở là phải gánh.'];
+const CSUB = ['Mỗi thế chỉ có một nước ăn được nhiều quân nhất. Tìm ra nước đó!', 'Ăn hết quân đỏ trong 2 hoặc 3 nước. Phải tính cả nước đỡ của đối thủ.', 'Đấu cả ván với 12 con giáp, từ dễ tới khó.', 'Đấu lại 12 con giáp với luật mở: để hở là phải gánh.'];
 function menu() { runId++; two = false; les = pend = -1; let c0 = 0; while (c0 < STDG.n - 1 && prog.stars[c0]) c0++; GAME.sel = c0; chap = chOf(c0);
   showCard(`<h1>${GAME.title}</h1><p class="sub" id="csub">${CSUB[chap]}</p><div class="chs">${CH.map((c, i) => `<button data-act="chap" data-i="${i}" class="${i === chap ? 'on' : ''}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div><div class="lv">${Array.from({ length: STDG.n }, (_, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''} ${chOf(i) === chap ? '' : 'hide'}" data-act="lv" data-i="${i}" title="${STDG.zone(i)}">${unlocked(i) ? (i < 20 ? i + 1 : RIV[(i - 20) % 12][0]) : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons('<button class="btn ghost" data-act="learn"><i>🎓</i>Học luật</button><button class="btn ghost" data-act="two"><i>👥</i>2 người</button>')}<ul class="how">${STDG.how.map(h => `<li>${h}</li>`).join('')}</ul>`); }
 const GAME = {
